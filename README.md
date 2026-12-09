@@ -1,42 +1,43 @@
-# Tela inicial nova para TV LG (sem anúncios)
+# Tela inicial nova para a sua TV (sem anúncios)
 
-Troque a tela inicial da sua TV LG (webOS) por uma tela limpa, rápida e sem propaganda, feita com o Claude Code:
+Troque a tela inicial da sua TV por uma tela limpa, rápida e sem propaganda, feita com o Claude Code.
+Funciona em **Google TV e Android TV** (TCL, Sony, Philips, Philco, Hisense, Xiaomi, Multilaser, Chromecast…),
+**LG**, **Samsung**, **Fire TV** e em qualquer TV com um aparelho Google TV ligado no HDMI.
 
-- **Seus canais do YouTube** na tela inicial, com os **vídeos novos** de cada um.
-- **Devocional do dia** (versículo, palavra, desafio do dia e oração), 365 dias.
-- **Clima** da sua cidade e **agenda** do Google Agenda (opcional).
-- **Descanso de tela** com relógio grande, clima e compromissos.
-- Claro de dia, escuro à noite.
+- **Sem anúncios**, com os seus apps na frente, clima e dicas de filmes e séries em alta.
+- **Descanso de tela** com relógio grande.
+- **Na LG e na Samsung**, também: seus **canais do YouTube** com os **vídeos novos**, o **devocional do dia**
+  (versículo, palavra, desafio e oração, 365 dias) e a sua **agenda do Google**.
 
-Nada é desbloqueado nem apagado na TV: usa o **Modo Desenvolvedor oficial da LG**, e a tela original da LG continua lá.
+Nada é desbloqueado (sem root) e nada é desinstalado: usa o modo desenvolvedor oficial de cada marca, e sempre dá para
+voltar à tela original.
 
 ## 📄 Guia passo a passo
 
-**[Abra o guia em PDF](GUIA-PASSO-A-PASSO.pdf)**: explica tudo, do zero, para quem não é programador.
+**[Abra o guia em PDF](GUIA-PASSO-A-PASSO.pdf)**: explica tudo, do zero, para quem não é programador, com os passos de
+cada marca de TV.
 
-Resumo:
+## O jeito mais fácil
 
-1. Na TV: instale o app **Developer Mode** (LG Content Store), entre com uma conta grátis de [desenvolvedor LG](https://webostv.developer.lge.com), ligue **Dev Mode Status** e depois **Key Server**. Anote o IP e a senha.
-2. No computador (mesma Wi-Fi), com Python 3: baixe este repositório (botão verde **Code** → **Download ZIP**).
-3. Monte e instale:
-   ```
-   python webos/build.py
-   python webos/install.py IP_DA_TV
-   ```
-   (o primeiro comando cria o `config.properties`: ponha nele sua cidade e seus canais, e rode de novo.)
+1. Baixe este repositório (botão verde **Code** → **Download ZIP**) e extraia.
+2. Abra a pasta no **Claude Code** e diga, com os seus dados:
+   *"Instale esta tela inicial na minha TV TCL Google TV (ou LG, ou Samsung) no IP 192.168.1.50. Moro em Campinas."*
+3. Ele explica o que fazer na TV, instala as ferramentas e monta o app. Senhas da TV você mesmo digita.
 
-Com o **Claude Code** é ainda mais fácil: abra esta pasta nele e diga
-*"Instale esta tela inicial na minha TV LG no IP 192.168.1.50. Moro em Campinas. Coloque estes canais do YouTube: ..."*.
-A senha da TV você mesmo digita quando o instalador pedir.
+| TV | Resumo |
+|---|---|
+| Google TV / Android TV | Na TV: Opções do desenvolvedor → Depuração USB. `adb install -r FreeMyTV.apk`, depois *Free My TV* → *Início* → *Free My TV*. |
+| LG | App **Developer Mode** → Dev Mode Status e Key Server. `python webos/build.py` e `python webos/install.py IP_DA_TV`. |
+| Samsung | Apps → `1 2 3 4 5` → Developer mode com o IP do computador. `python tizen/install.py IP_DA_TV` (o Claude cria o certificado). |
 
 ## Créditos
 
-Esta é uma versão adaptada (em português, com canais, devocional, vídeos novos, agenda e novo descanso de tela) do
-projeto open source **[Free My TV](https://github.com/simbasjungles/free-my-tv)**, licença MIT.
-O instalador para LG é baseado no **FreeMyTvWebOS** de danielthejoker18 (MIT).
-A documentação original, em inglês, com Google TV e Samsung, está em [README.en.md](README.en.md).
+Baseado no projeto open source **[Free My TV](https://github.com/simbasjungles/free-my-tv)** (licença MIT), que traz o
+app para Google TV, LG e Samsung. Esta versão em português acrescenta, para LG e Samsung, os canais do YouTube com vídeos
+novos, o devocional do dia, a agenda e o novo descanso de tela. O instalador para LG é baseado no **FreeMyTvWebOS** de
+danielthejoker18 (MIT). A documentação original completa, em inglês, está em [README.en.md](README.en.md).
 
 Os versículos seguem a tradução Almeida Revista e Corrigida (ARC) e os devocionais foram escritos com ajuda de IA:
 confira com a sua Bíblia antes de usar em público.
 
-Licença: [MIT](LICENSE). Use por sua conta e risco; para remover, rode `python webos/install.py IP_DA_TV --uninstall`.
+Licença: [MIT](LICENSE). Use por sua conta e risco.

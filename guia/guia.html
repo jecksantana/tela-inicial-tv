@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Guia passo a passo: tela inicial nova para TV LG</title>
+<title>Guia passo a passo: tela inicial nova para a sua TV</title>
 <style>
   @page { size: A4; margin: 18mm 16mm; }
   * { box-sizing: border-box; }
@@ -13,13 +13,16 @@
   .capa .tag { font-size: 11pt; letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
   .capa h1 { font-size: 34pt; line-height: 1.1; margin: 10px 0 18px; }
   .capa p { font-size: 14pt; opacity: .9; max-width: 140mm; }
-  .capa .tempo { margin-top: 30px; display: inline-block; background: rgba(255,255,255,.15); padding: 8px 16px;
+  .capa .marcas { margin-top: 26px; font-size: 12pt; opacity: .85; }
+  .capa .tempo { margin-top: 18px; display: inline-block; background: rgba(255,255,255,.15); padding: 8px 16px;
                  border-radius: 30px; font-size: 11pt; }
   h2 { font-size: 17pt; color: #1a3f8f; margin: 26px 0 8px; padding-bottom: 6px; border-bottom: 2px solid #e3e9f6;
        page-break-after: avoid; }
   h3 { font-size: 13pt; margin: 18px 0 6px; page-break-after: avoid; }
   .passo { display: inline-block; background: #2f6fe0; color: #fff; border-radius: 6px; padding: 1px 9px;
            font-size: 11pt; margin-right: 8px; vertical-align: 2px; }
+  .tv { display: inline-block; background: #0b1b3a; color: #fff; border-radius: 6px; padding: 1px 9px;
+        font-size: 11pt; margin-right: 8px; vertical-align: 2px; }
   ol, ul { padding-left: 22px; margin: 6px 0; }
   li { margin: 4px 0; }
   code, .cmd { font-family: Consolas, "Courier New", monospace; }
@@ -33,6 +36,8 @@
   table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 10.5pt; page-break-inside: avoid; }
   td, th { border: 1px solid #dde3ee; padding: 6px 8px; text-align: left; vertical-align: top; }
   th { background: #f3f6fc; }
+  .sim { color: #1f8a46; font-weight: 600; }
+  .nao { color: #9aa1ad; }
   .quebra { page-break-before: always; }
   .rodape { margin-top: 30px; font-size: 9.5pt; color: #6b7280; }
 </style>
@@ -41,149 +46,200 @@
 
 <div class="capa">
   <div class="tag">Guia passo a passo</div>
-  <h1>Sua TV LG com uma tela inicial nova, limpa e sem anúncios</h1>
-  <p>Seus canais do YouTube com os vídeos novos, devocional do dia, clima, agenda e um descanso de tela bonito.
-     Feito com o Claude Code, sem precisar saber programar.</p>
-  <div class="tempo">⏱ Cerca de 30 minutos na primeira vez</div>
+  <h1>Sua TV com uma tela inicial nova, limpa e sem anúncios</h1>
+  <p>Mais rápida, sem propaganda, com seus apps, clima e um descanso de tela bonito. Feito com o Claude Code,
+     sem precisar saber programar.</p>
+  <div class="marcas">Google TV e Android TV (TCL, Sony, Philips, Philco, Hisense, Xiaomi, Multilaser…) · LG · Samsung ·
+     Fire TV · e qualquer TV com um aparelho Google TV no HDMI</div>
+  <div class="tempo">⏱ De 10 a 30 minutos, dependendo da TV</div>
 </div>
 
-<h2>O que você vai ter</h2>
-<ul>
-  <li><b>Tela inicial sem propaganda</b>, com os seus canais favoritos do YouTube.</li>
-  <li><b>Seta para baixo</b>: o devocional do dia e os vídeos mais novos dos seus canais. OK abre.</li>
-  <li><b>Devocional completo</b> na tela: versículo, palavra, desafio do dia e oração (365 dias; ← → muda o dia).</li>
-  <li><b>Clima</b> da sua cidade e, se quiser, sua <b>agenda do Google</b>.</li>
-  <li><b>Descanso de tela</b> depois de 5 minutos parado: relógio grande, clima e próximos compromissos.</li>
-  <li>Claro de dia e escuro à noite, sozinho.</li>
-</ul>
-<div class="box dica"><b>É seguro?</b> Sim. Usa o <b>Modo Desenvolvedor oficial da LG</b>. Nada é desbloqueado nem apagado:
-a tela original da LG continua lá, e um comando remove tudo.</div>
-
-<h2>O que você precisa</h2>
+<h2>Antes de tudo: qual é a sua TV?</h2>
 <table>
-  <tr><th>Item</th><th>Detalhe</th></tr>
-  <tr><td>TV LG com webOS</td><td>Praticamente toda TV LG smart de 2016 para cá (webOS 3 ou mais novo).</td></tr>
-  <tr><td>Um computador</td><td>Windows ou Mac, ligado na <b>mesma rede Wi-Fi</b> da TV.</td></tr>
-  <tr><td>Python 3 (grátis)</td><td>Baixe em <b>python.org/downloads</b>. No Windows, na instalação, marque
-      <b>“Add Python to PATH”</b>.</td></tr>
-  <tr><td>Conta de desenvolvedor LG (grátis)</td><td>Crie em <b>webostv.developer.lge.com</b> (botão “Sign in” → criar conta).</td></tr>
-  <tr><td>Claude Code (opcional, recomendado)</td><td>É o jeito mais fácil: ele faz a parte do computador por você.</td></tr>
+  <tr><th>Sua TV</th><th>Como saber</th><th>Vá para</th></tr>
+  <tr><td><b>Google TV ou Android TV</b><br>TCL, Sony, Philips, Philco, Hisense, Xiaomi, Multilaser, Semp, Chromecast…</td>
+      <td>Aparece “Google TV” ou “Android TV” ao ligar, ou tem a Play Store.</td><td>Parte A</td></tr>
+  <tr><td><b>LG</b></td><td>Sistema webOS (a barra de apps embaixo, com a loja “LG Content Store”).</td><td>Parte B</td></tr>
+  <tr><td><b>Samsung</b></td><td>Sistema Tizen (Smart Hub), de 2015 para cá.</td><td>Parte C</td></tr>
+  <tr><td><b>Fire TV</b> (Amazon)</td><td>Fire TV Stick ou TV com Fire TV.</td><td>Parte A (veja o aviso)</td></tr>
+  <tr><td><b>Outra marca</b> (Roku, AOC antiga, sem sistema…)</td><td>Não roda apps de fora.</td>
+      <td>Ligue um aparelho Google TV no HDMI (Chromecast com Google TV, Google TV Streamer, onn 4K, Mi TV Stick) e siga a Parte A nele.</td></tr>
 </table>
 
-<h2><span class="passo">1</span>Preparar a TV</h2>
-<ol>
-  <li>Na TV, abra a loja <b>LG Content Store</b> (ou “Apps”) e procure por <b>Developer Mode</b>. Instale.</li>
-  <li>Abra o app <b>Developer Mode</b> e entre com a sua conta de desenvolvedor LG.</li>
-  <li>Ligue <b>Dev Mode Status</b>. A TV vai reiniciar sozinha.</li>
-  <li>Abra o Developer Mode de novo e ligue <b>Key Server</b>.</li>
-  <li>Anote os dois dados que aparecem na tela: o <b>IP da TV</b> (ex.: <code>192.168.1.50</code>) e a
-      <b>Passphrase</b> (uma senha curta, ex.: <code>A1B2C3</code>).</li>
-</ol>
-<div class="box atencao"><b>Guarde a senha só para você.</b> Ela é digitada no seu computador, no momento da instalação.
-Não mande para ninguém e não cole em chat.</div>
+<h2>O que muda em cada TV</h2>
+<table>
+  <tr><th>Recurso</th><th>Google TV / Android TV</th><th>LG</th><th>Samsung</th></tr>
+  <tr><td>Tela inicial sem anúncios, seus apps, clima</td><td class="sim">Sim</td><td class="sim">Sim</td><td class="sim">Sim</td></tr>
+  <tr><td>Dicas de filmes e séries em alta (chave grátis do TMDB)</td><td class="sim">Sim</td><td class="sim">Sim</td><td class="sim">Sim</td></tr>
+  <tr><td>Descanso de tela com relógio</td><td class="sim">Sim</td><td class="sim">Sim</td><td class="sim">Sim</td></tr>
+  <tr><td>Continuar assistindo, suas fotos, ícones de status</td><td class="sim">Sim</td><td class="nao">Não</td><td class="nao">Não</td></tr>
+  <tr><td>Seus canais do YouTube com os vídeos novos</td><td class="nao">Não</td><td class="sim">Sim</td><td class="sim">Sim*</td></tr>
+  <tr><td>Devocional do dia (365 dias) e agenda do Google</td><td class="nao">Não</td><td class="sim">Sim</td><td class="sim">Sim*</td></tr>
+  <tr><td>Vira a tela inicial de verdade (botão Home)</td><td class="sim">Sim</td><td>Abre num botão do controle</td><td>Abre pela barra do Smart Hub</td></tr>
+</table>
+<p style="font-size:10pt">* Na Samsung os canais, o devocional e a agenda usam o mesmo código da LG, mas só foram testados na LG até agora.</p>
+<div class="box dica"><b>É seguro?</b> Sim. Usa o modo desenvolvedor oficial de cada marca. Nada é desbloqueado (sem root),
+nada é desinstalado, e sempre dá para voltar à tela original.</div>
 
-<h2><span class="passo">2</span>Baixar o projeto</h2>
-<ol>
-  <li>Abra o link do repositório que você recebeu no direct.</li>
-  <li>Clique no botão verde <b>Code</b> → <b>Download ZIP</b>.</li>
-  <li>Extraia o ZIP numa pasta fácil, por exemplo <code>Documentos\tela-tv</code>.</li>
-</ol>
-<div class="box dica">Quem já usa git pode clonar: <code>git clone</code> + o endereço do repositório.</div>
+<h2>O que você precisa (todas as TVs)</h2>
+<ul>
+  <li>Um <b>computador</b> Windows ou Mac na <b>mesma rede Wi-Fi</b> da TV.</li>
+  <li>O <b>Claude Code</b> (recomendado): ele instala as ferramentas, monta o app e te diz cada passo.</li>
+  <li>Opcional: uma <b>chave grátis do TMDB</b> para as dicas de filmes (themoviedb.org → criar conta → Configurações → API).
+      Ela é sua e secreta: você mesmo cola no arquivo ou digita na TV.</li>
+  <li>Baixe este repositório: no link que você recebeu, botão verde <b>Code</b> → <b>Download ZIP</b>, e extraia numa pasta.</li>
+</ul>
 
-<h2><span class="passo">3</span>Instalar: jeito fácil, com o Claude Code</h2>
-<ol>
-  <li>Abra o <b>Claude Code</b> e escolha a pasta que você extraiu.</li>
-  <li>Cole este pedido, trocando pelos seus dados:</li>
-</ol>
+<h2>O jeito mais fácil, para qualquer TV</h2>
+<p>Abra o <b>Claude Code</b> na pasta que você extraiu e diga, com os seus dados:</p>
 <div class="box claude">
-“Instale esta tela inicial na minha TV LG. O IP da TV é <b>192.168.1.50</b>. Moro em <b>Campinas</b>.
-Coloque na tela estes canais do YouTube: <b>(nome ou link de cada canal)</b> e baixe a foto de cada um.
-Não peça a senha da TV no chat: me diga o comando que eu mesmo rodo.”
+“Instale esta tela inicial na minha TV <b>(marca e modelo, ex.: TCL Google TV / LG / Samsung)</b>, que está no IP
+<b>192.168.1.50</b>. Moro em <b>Campinas</b>. <i>(Se for LG ou Samsung:)</i> Coloque estes canais do YouTube:
+<b>(nomes ou links)</b> e baixe a foto de cada um. Me avise antes de cada passo na TV e não peça senhas no chat.”
 </div>
-<ol start="3">
-  <li>O Claude preenche as configurações, monta o app e te passa o comando de instalação.</li>
-  <li>Rode esse comando no terminal. Quando ele pedir a <b>passphrase</b>, digite a senha que apareceu na TV
-      (as letras não aparecem enquanto você digita, é normal) e aperte Enter.</li>
-  <li>A tela nova abre sozinha na TV. Pronto, vá para o passo 5.</li>
-</ol>
-<div class="box dica">Quer a agenda também? Diga ao Claude: “quero mostrar minha agenda do Google”. Ele explica onde
-copiar o <b>endereço secreto iCal</b> e você mesmo cola no arquivo <code>config.properties</code>.</div>
+<p>O arquivo <code>CLAUDE.md</code> deste projeto ensina o Claude a instalar em cada marca. Os passos abaixo mostram o que
+você faz <b>na TV</b> (só você pode apertar os botões dela) e o caminho manual, para quem prefere.</p>
 
-<h2><span class="passo">4</span>Instalar: jeito manual (sem Claude Code)</h2>
-<p>Abra um terminal <b>dentro da pasta do projeto</b> (no Windows: abra a pasta, clique na barra de endereço, digite
-<code>powershell</code> e aperte Enter).</p>
-<h3>a) Criar o arquivo de configuração</h3>
+<h2 class="quebra"><span class="tv">A</span>Google TV e Android TV</h2>
+<p><b>Funciona em:</b> TCL, Sony, Philips, Philco, Hisense, Xiaomi, Multilaser, KTC/NextStar, Semp, projetores e
+aparelhos como Chromecast com Google TV, Google TV Streamer, onn 4K, Mi TV Stick e NVIDIA Shield (Android 8 ou mais novo).</p>
+<h3><span class="passo">1</span>Na TV: ligar o modo desenvolvedor</h3>
+<ol>
+  <li>Configurações → Sistema → Sobre → aperte <b>7 vezes</b> em “Build do sistema operacional Android TV”.</li>
+  <li>Configurações → Sistema → <b>Opções do desenvolvedor</b> → ligue <b>Depuração USB</b>.</li>
+  <li>Anote o <b>IP da TV</b>: Configurações → Rede e Internet → sua rede.</li>
+</ol>
+<h3><span class="passo">2</span>No computador: instalar</h3>
+<p><b>Com o Claude Code:</b> use o pedido da página anterior. <b>Sem ele</b>, o caminho mais simples é o app pronto:</p>
+<ol>
+  <li>Instale o <b>adb</b> (Google “SDK Platform-Tools”, grátis, developer.android.com/tools/releases/platform-tools).</li>
+  <li>Baixe o <code>FreeMyTV.apk</code> em github.com/simbasjungles/free-my-tv/releases (é o mesmo app para Google TV).</li>
+  <li>No terminal, na pasta onde está o APK (troque o IP):
+    <span class="cmd">adb connect 192.168.1.50:5555
+adb install -r FreeMyTV.apk</span>
+    Na TV vai aparecer <b>“Permitir depuração USB?”</b>: marque <b>Sempre permitir</b> e aceite.</li>
+  <li>Se a instalação “travar”, olhe a TV: o Google Play Protect pode mostrar <b>“App arriscado bloqueado”</b>. Toque em
+      <b>Mais detalhes → Instalar mesmo assim</b>.</li>
+  <li><b>Só em TV TCL</b>, rode também:
+    <span class="cmd">adb shell "appops set io.freemytv AUTO_START allow || appops set io.freemytv APP_AUTO_START allow"</span></li>
+</ol>
+<h3><span class="passo">3</span>Na TV: trocar a tela inicial</h3>
+<ol>
+  <li>Abra o app <b>Free My TV</b> → <b>Início</b> → <b>Free My TV</b>.</li>
+  <li>A TV pergunta de novo “Permitir depuração USB?”: marque <b>Sempre permitir</b> e aceite.</li>
+  <li>Pronto: o botão Home agora abre a tela nova. As opções ficam em <b>Ajustes do Início</b>
+      (cidade, tema, chave do TMDB, apps da prateleira, descanso de tela).</li>
+</ol>
+<div class="box atencao"><b>Bom saber:</b> no Google TV, a busca por voz de filmes e séries vem da tela original, então ela
+fica mais limitada no modo Free My TV. No Chromecast com Google TV, espelhar do celular para a TV para de funcionar
+nesse modo. Voltar ao modo <b>Original</b> traz tudo de volta.</div>
+<div class="box dica"><b>Fire TV:</b> a Amazon não deixa trocar o botão Home. Depois de instalar, ligue o app em
+Configurações → Acessibilidade → <b>Free My TV</b>: ele traz a tela nova de volta sempre que você aperta Home.</div>
+<div class="box dica"><b>Chromecast com Google TV:</b> ele fecha a porta 5555. Ligue <b>Depuração por Wi-Fi</b> nas opções do
+desenvolvedor e peça ao Claude para parear (ele usa o código que aparece na TV).</div>
+
+<h2 class="quebra"><span class="tv">B</span>LG (webOS)</h2>
+<p>Aqui a tela nova vira um app que abre num botão do controle. Tem tudo da tabela: canais do YouTube, vídeos novos,
+devocional, agenda e descanso de tela. Precisa do <b>Python 3</b> no computador (python.org; no Windows marque
+<b>“Add Python to PATH”</b>).</p>
+<h3><span class="passo">1</span>Na TV</h3>
+<ol>
+  <li>Crie uma conta grátis em <b>webostv.developer.lge.com</b>.</li>
+  <li>Na loja <b>LG Content Store</b>, instale o app <b>Developer Mode</b> e entre com essa conta.</li>
+  <li>Ligue <b>Dev Mode Status</b> (a TV reinicia). Abra o app de novo e ligue <b>Key Server</b>.</li>
+  <li>Anote o <b>IP</b> e a <b>Passphrase</b> que aparecem. A passphrase é só sua: não mande para ninguém.</li>
+</ol>
+<h3><span class="passo">2</span>No computador (sem Claude Code)</h3>
+<p>Abra um terminal dentro da pasta do projeto (no Windows: na barra de endereço da pasta, digite <code>powershell</code> e Enter).</p>
 <span class="cmd">python webos/build.py</span>
-<p>Isso cria o arquivo <code>config.properties</code>. Abra-o com o Bloco de Notas e preencha:</p>
+<p>Isso cria o arquivo <code>config.properties</code>. Abra-o no Bloco de Notas e preencha:</p>
 <table>
   <tr><th>Linha</th><th>O que pôr</th></tr>
-  <tr><td><code>latitude=</code> e <code>longitude=</code></td><td>Da sua cidade (no Google: “latitude Campinas”).
-      Use ponto, ex.: <code>-22.9056</code> e <code>-47.0608</code>.</td></tr>
-  <tr><td><code>city=</code></td><td>Nome da cidade, ex.: <code>Campinas</code>.</td></tr>
-  <tr><td><code>language=</code></td><td><code>pt</code></td></tr>
-  <tr><td><code>youtube_channels=</code></td><td>Seus canais, no formato <code>ID|Nome|foto.jpg</code>, separados por vírgula.
-      O ID começa com <code>UC</code> (no YouTube: canal → Sobre → Compartilhar canal → Copiar ID do canal).</td></tr>
-  <tr><td><code>calendar_ics_url=</code></td><td>Opcional: endereço secreto iCal do Google Agenda.</td></tr>
+  <tr><td><code>latitude=</code> e <code>longitude=</code></td><td>Da sua cidade (no Google: “latitude Campinas”). Com ponto: <code>-22.9056</code> e <code>-47.0608</code>.</td></tr>
+  <tr><td><code>city=</code> e <code>language=</code></td><td>Nome da cidade, e <code>pt</code>.</td></tr>
+  <tr><td><code>youtube_channels=</code></td><td>Seus canais: <code>ID|Nome|foto.jpg</code>, separados por vírgula. O ID começa com
+      <code>UC</code> (no YouTube: canal → Sobre → Compartilhar canal → Copiar ID do canal). A foto vai em <code>web\icons\channels</code>.</td></tr>
+  <tr><td><code>calendar_ics_url=</code></td><td>Opcional: endereço secreto iCal do Google Agenda (nunca publique).</td></tr>
+  <tr><td><code>tmdb_key=</code></td><td>Opcional: sua chave do TMDB, para as dicas de filmes.</td></tr>
 </table>
-<p>Coloque a foto de cada canal (jpg quadrado) na pasta <code>web\icons\channels</code>, com o mesmo nome que você
-escreveu no arquivo.</p>
-<h3>b) Montar o app</h3>
-<span class="cmd">python webos/build.py</span>
-<p>Tem que terminar com <b>Built FreeMyTV-webos.ipk</b>.</p>
-<h3>c) Instalar na TV (troque pelo IP da sua TV)</h3>
-<span class="cmd">python webos/install.py 192.168.1.50</span>
-<p>Digite a passphrase da TV quando ele pedir. Só a primeira instalação pede; as próximas não.</p>
-<div class="box dica">No Mac, troque <code>python</code> por <code>python3</code>.</div>
+<p>Depois monte e instale (troque o IP; digite a passphrase quando pedir, as letras não aparecem):</p>
+<span class="cmd">python webos/build.py
+python webos/install.py 192.168.1.50</span>
+<h3><span class="passo">3</span>Deixar a um botão</h3>
+<p>Com a tela nova aberta, <b>segure uma tecla numérica</b> do controle (ex.: 1). Daí em diante esse número abre a tela.
+Controle sem números: abra pela lista de apps da LG.</p>
+<div class="box atencao"><b>O modo desenvolvedor da LG vence em cerca de 40 dias.</b> Abra o app Developer Mode e aperte
+<b>EXTEND</b> de vez em quando, ou rode <code>python webos/renew.py 192.168.1.50</code> com a TV ligada. Se vencer, a TV
+remove o app: é só instalar de novo.</div>
+<div class="box dica">No Mac, troque <code>python</code> por <code>python3</code>. TV que não é 4K: o <code>install.py</code> ajusta sozinho.</div>
 
-<h2 class="quebra"><span class="passo">5</span>Deixar a um botão de distância</h2>
-<p>Com a tela nova aberta na TV, <b>segure uma tecla numérica</b> do controle (por exemplo, o 1) até aparecer a
-confirmação. A partir daí, esse número abre a sua tela de qualquer lugar. Controle sem números: abra pela lista de apps da LG.</p>
+<h2 class="quebra"><span class="tv">C</span>Samsung (Tizen)</h2>
+<p>Também vira um app, que você coloca em primeiro na barra do Smart Hub. Funciona em Samsung de 2015 para cá
+(algumas Full HD de 2016 recusam apps de desenvolvedor).</p>
+<h3><span class="passo">1</span>Na TV</h3>
+<ol>
+  <li>Abra <b>Apps</b> e digite <b>1 2 3 4 5</b> no controle.</li>
+  <li>Ligue <b>Developer mode</b> e, em <b>Host PC IP</b>, digite o IP do <b>seu computador</b>
+      (no Windows: <code>ipconfig</code> no terminal, linha “Endereço IPv4”).</li>
+  <li>Desligue e ligue a TV.</li>
+</ol>
+<h3><span class="passo">2</span>Escolha o caminho</h3>
+<p><b>Rápido, sem os canais e o devocional:</b> baixe o <b>TizenBrew Installer</b> (github.com/reisxd/TizenBrewInstaller),
+conecte na TV e instale do GitHub digitando <code>simbasjungles/free-my-tv</code>. Em TV de 2023 para cá ele pede para
+entrar na sua conta Samsung uma vez. A cidade vem do fuso da TV e a chave do TMDB se digita em Ajustes do Início.</p>
+<p><b>Completo, com canais, vídeos novos, devocional e agenda:</b> preencha o <code>config.properties</code> como na
+Parte B e peça ao Claude Code: <i>“Instale esta tela inicial na minha Samsung no IP 192.168.1.50”</i>. Ele instala as
+ferramentas da Samsung e cria o certificado (em TV de 2023 para cá você entra na sua conta Samsung no navegador). Senhas
+de certificado você digita no seu terminal, nunca no chat. Depois a instalação é:</p>
+<span class="cmd">python tizen/install.py 192.168.1.50</span>
+<h3><span class="passo">3</span>Deixar a um botão</h3>
+<p>Mova o Free My TV para o <b>primeiro lugar</b> da barra do Smart Hub. Em TVs de 2017, ligar <b>Autorun Last App</b>
+(Configurações → Geral → Opções da tela inicial) faz a TV já ligar nele.</p>
 
-<h2>Como usar</h2>
+<h2 class="quebra">Como usar (LG e Samsung)</h2>
 <table>
   <tr><th>Botão</th><th>O que faz</th></tr>
   <tr><td>Setas ← →</td><td>Andam entre os canais e apps.</td></tr>
   <tr><td>OK</td><td>Abre o canal, app ou vídeo escolhido.</td></tr>
   <tr><td>Seta para baixo</td><td>Abre a gaveta com o <b>devocional do dia</b> e os <b>vídeos novos</b>.</td></tr>
-  <tr><td>OK no devocional</td><td>Abre o devocional completo. ↑ ↓ rolam o texto, ← → trocam o dia, Voltar fecha.</td></tr>
+  <tr><td>OK no devocional</td><td>Abre o devocional completo. ↑ ↓ rolam, ← → trocam o dia, Voltar fecha.</td></tr>
   <tr><td>5 minutos parado</td><td>Entra o descanso de tela. Qualquer botão volta.</td></tr>
 </table>
+<p>No Google TV, a tela inicial tem a prateleira de apps, as dicas em alta (com a chave do TMDB), o clima na gaveta e
+o “Continuar assistindo”. Tudo se ajusta em <b>Free My TV → Ajustes do Início</b>.</p>
 
-<h2>Manter funcionando</h2>
-<ul>
-  <li><b>O Modo Desenvolvedor da LG vence em cerca de 40 dias.</b> De vez em quando, abra o app Developer Mode na TV e
-      aperte <b>EXTEND</b>. Ou rode no computador (com a TV ligada):
-      <span class="cmd">python webos/renew.py 192.168.1.50</span>
-      Se vencer, a TV remove o app; é só instalar de novo.</li>
-  <li><b>Mudou algo</b> no <code>config.properties</code> (canais, cidade)? Rode o <code>build.py</code> e o
-      <code>install.py</code> de novo.</li>
-</ul>
-
-<h2>Desfazer tudo</h2>
-<span class="cmd">python webos/install.py 192.168.1.50 --uninstall</span>
-<p>A tela original da LG nunca saiu do lugar. Se quiser, desligue o Dev Mode Status no app Developer Mode.</p>
-
-<h2 class="quebra">Problemas comuns</h2>
+<h2>Desfazer</h2>
 <table>
-  <tr><th>O que aparece</th><th>Como resolver</th></tr>
-  <tr><td>“python não é reconhecido”</td><td>Instale o Python de novo marcando <b>Add Python to PATH</b>, feche e abra o
-      terminal. Ou troque <code>python</code> por <code>py</code>.</td></tr>
-  <tr><td>Não encontra a TV / tempo esgotado</td><td>Computador e TV precisam estar na mesma Wi-Fi. Confira o IP no app
-      Developer Mode (ele pode mudar depois de faltar luz).</td></tr>
-  <tr><td>Senha errada</td><td>Confira se o <b>Key Server</b> está ligado e digite a passphrase exatamente como aparece.</td></tr>
-  <tr><td>O relógio da TV está errado</td><td>Na TV: Configurações → Geral → Data e hora, e escolha o fuso do Brasil (GMT-3).</td></tr>
-  <tr><td>A imagem fica num canto da tela</td><td>Use sempre o <code>install.py</code>: ele ajusta sozinho para TVs que não são 4K.</td></tr>
-  <tr><td>Os canais aparecem sem foto</td><td>A foto precisa estar em <code>web\icons\channels</code> com o mesmo nome do arquivo.</td></tr>
-  <tr><td>Não aparecem vídeos novos</td><td>Confira se o ID de cada canal começa com <code>UC</code> e tem 24 caracteres.</td></tr>
+  <tr><th>TV</th><th>Como voltar ao original</th></tr>
+  <tr><td>Google TV / Android TV / Fire TV</td><td>App <b>Free My TV → Início → Original</b>. Tudo volta como era.
+      Depois, se quiser, desinstale em Configurações → Apps. Se a tela nova travar 3 vezes em 5 minutos, ela volta sozinha.</td></tr>
+  <tr><td>LG</td><td><code>python webos/install.py 192.168.1.50 --uninstall</code> (a tela da LG nunca saiu do lugar).</td></tr>
+  <tr><td>Samsung</td><td><code>python tizen/install.py 192.168.1.50 --uninstall</code>, ou apague o app na TV (Apps → Configurações).</td></tr>
 </table>
 
+<h2>Problemas comuns</h2>
+<table>
+  <tr><th>O que aparece</th><th>Como resolver</th></tr>
+  <tr><td>“python” ou “adb” não é reconhecido</td><td>Instale de novo (Python com <b>Add to PATH</b>), feche e abra o terminal. No
+      Windows também dá para usar <code>py</code> no lugar de <code>python</code>.</td></tr>
+  <tr><td>Não encontra a TV</td><td>TV e computador na mesma Wi-Fi. Confira o IP (ele pode mudar depois de faltar luz).</td></tr>
+  <tr><td>Google TV: “Wi-Fi salvo pela configuração”</td><td>Esqueça a rede Wi-Fi e conecte de novo em Configurações → Rede; depois troque de novo para Free My TV.</td></tr>
+  <tr><td>TCL: a tela volta para a original</td><td>Rode o comando de TCL da Parte A, espere 1–2 minutos e aperte Home.</td></tr>
+  <tr><td>LG: senha errada</td><td>Confira se o Key Server está ligado e digite a passphrase exatamente igual.</td></tr>
+  <tr><td>Samsung: “download failed[116]”</td><td>Falta espaço na TV: apague apps que não usa, reinicie e instale de novo.</td></tr>
+  <tr><td>Relógio da TV errado</td><td>Configurações da TV → Data e hora: fuso do Brasil (GMT-3).</td></tr>
+  <tr><td>Canais sem foto / sem vídeos novos</td><td>A foto precisa estar em <code>web\icons\channels</code> com o mesmo nome, e o ID do canal começa com <code>UC</code> (24 caracteres).</td></tr>
+</table>
+<div class="box claude">Travou em algo? Mostre a mensagem ao Claude Code: “deu este erro ao instalar na minha TV, o que faço?”.</div>
+
 <h2>Créditos</h2>
-<p>Esta versão em português (canais, vídeos novos, devocional, agenda e novo descanso de tela) foi feita com o Claude Code
-a partir do projeto open source <b>Free My TV</b> (github.com/simbasjungles/free-my-tv), licença MIT. O instalador para
-LG é baseado no FreeMyTvWebOS, de danielthejoker18 (MIT).</p>
+<p>Feito com o Claude Code a partir do projeto open source <b>Free My TV</b> (github.com/simbasjungles/free-my-tv), licença
+MIT, que traz o app para Google TV, LG e Samsung. Esta versão em português acrescenta, para LG e Samsung, os canais do
+YouTube com vídeos novos, o devocional do dia, a agenda e o novo descanso de tela. O instalador para LG é baseado no
+FreeMyTvWebOS, de danielthejoker18 (MIT).</p>
 <p>Os versículos seguem a tradução Almeida Revista e Corrigida e os devocionais foram escritos com ajuda de IA: confira
 com a sua Bíblia. Use por sua conta e risco.</p>
-<div class="rodape">Guia passo a passo · tela inicial nova para TV LG</div>
+<div class="rodape">Guia passo a passo · tela inicial nova para a sua TV</div>
 
 </body>
 </html>
