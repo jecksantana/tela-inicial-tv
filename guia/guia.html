@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Guia passo a passo: tela inicial nova para TV LG</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1d1d1f; font-size: 11.5pt; line-height: 1.5; margin: 0; }
+  .capa { height: 255mm; display: flex; flex-direction: column; justify-content: center; padding: 0 8mm;
+          background: linear-gradient(160deg, #0b1b3a 0%, #1a3f8f 60%, #2f6fe0 100%); color: #fff; border-radius: 10px;
+          page-break-after: always; }
+  .capa .tag { font-size: 11pt; letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
+  .capa h1 { font-size: 34pt; line-height: 1.1; margin: 10px 0 18px; }
+  .capa p { font-size: 14pt; opacity: .9; max-width: 140mm; }
+  .capa .tempo { margin-top: 30px; display: inline-block; background: rgba(255,255,255,.15); padding: 8px 16px;
+                 border-radius: 30px; font-size: 11pt; }
+  h2 { font-size: 17pt; color: #1a3f8f; margin: 26px 0 8px; padding-bottom: 6px; border-bottom: 2px solid #e3e9f6;
+       page-break-after: avoid; }
+  h3 { font-size: 13pt; margin: 18px 0 6px; page-break-after: avoid; }
+  .passo { display: inline-block; background: #2f6fe0; color: #fff; border-radius: 6px; padding: 1px 9px;
+           font-size: 11pt; margin-right: 8px; vertical-align: 2px; }
+  ol, ul { padding-left: 22px; margin: 6px 0; }
+  li { margin: 4px 0; }
+  code, .cmd { font-family: Consolas, "Courier New", monospace; }
+  code { background: #eef2fa; padding: 1px 5px; border-radius: 4px; font-size: 10.5pt; }
+  .cmd { display: block; background: #0f1a2e; color: #e8f0ff; padding: 10px 14px; border-radius: 8px; margin: 8px 0;
+         font-size: 10.5pt; white-space: pre-wrap; page-break-inside: avoid; }
+  .box { border-radius: 8px; padding: 10px 14px; margin: 10px 0; page-break-inside: avoid; }
+  .dica { background: #eaf7ee; border-left: 4px solid #2e9e55; }
+  .atencao { background: #fff4e5; border-left: 4px solid #e08a00; }
+  .claude { background: #f1ecff; border-left: 4px solid #7a5af5; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 10.5pt; page-break-inside: avoid; }
+  td, th { border: 1px solid #dde3ee; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f3f6fc; }
+  .quebra { page-break-before: always; }
+  .rodape { margin-top: 30px; font-size: 9.5pt; color: #6b7280; }
+</style>
+</head>
+<body>
+
+<div class="capa">
+  <div class="tag">Guia passo a passo</div>
+  <h1>Sua TV LG com uma tela inicial nova, limpa e sem anúncios</h1>
+  <p>Seus canais do YouTube com os vídeos novos, devocional do dia, clima, agenda e um descanso de tela bonito.
+     Feito com o Claude Code, sem precisar saber programar.</p>
+  <div class="tempo">⏱ Cerca de 30 minutos na primeira vez</div>
+</div>
+
+<h2>O que você vai ter</h2>
+<ul>
+  <li><b>Tela inicial sem propaganda</b>, com os seus canais favoritos do YouTube.</li>
+  <li><b>Seta para baixo</b>: o devocional do dia e os vídeos mais novos dos seus canais. OK abre.</li>
+  <li><b>Devocional completo</b> na tela: versículo, palavra, desafio do dia e oração (365 dias; ← → muda o dia).</li>
+  <li><b>Clima</b> da sua cidade e, se quiser, sua <b>agenda do Google</b>.</li>
+  <li><b>Descanso de tela</b> depois de 5 minutos parado: relógio grande, clima e próximos compromissos.</li>
+  <li>Claro de dia e escuro à noite, sozinho.</li>
+</ul>
+<div class="box dica"><b>É seguro?</b> Sim. Usa o <b>Modo Desenvolvedor oficial da LG</b>. Nada é desbloqueado nem apagado:
+a tela original da LG continua lá, e um comando remove tudo.</div>
+
+<h2>O que você precisa</h2>
+<table>
+  <tr><th>Item</th><th>Detalhe</th></tr>
+  <tr><td>TV LG com webOS</td><td>Praticamente toda TV LG smart de 2016 para cá (webOS 3 ou mais novo).</td></tr>
+  <tr><td>Um computador</td><td>Windows ou Mac, ligado na <b>mesma rede Wi-Fi</b> da TV.</td></tr>
+  <tr><td>Python 3 (grátis)</td><td>Baixe em <b>python.org/downloads</b>. No Windows, na instalação, marque
+      <b>“Add Python to PATH”</b>.</td></tr>
+  <tr><td>Conta de desenvolvedor LG (grátis)</td><td>Crie em <b>webostv.developer.lge.com</b> (botão “Sign in” → criar conta).</td></tr>
+  <tr><td>Claude Code (opcional, recomendado)</td><td>É o jeito mais fácil: ele faz a parte do computador por você.</td></tr>
+</table>
+
+<h2><span class="passo">1</span>Preparar a TV</h2>
+<ol>
+  <li>Na TV, abra a loja <b>LG Content Store</b> (ou “Apps”) e procure por <b>Developer Mode</b>. Instale.</li>
+  <li>Abra o app <b>Developer Mode</b> e entre com a sua conta de desenvolvedor LG.</li>
+  <li>Ligue <b>Dev Mode Status</b>. A TV vai reiniciar sozinha.</li>
+  <li>Abra o Developer Mode de novo e ligue <b>Key Server</b>.</li>
+  <li>Anote os dois dados que aparecem na tela: o <b>IP da TV</b> (ex.: <code>192.168.1.50</code>) e a
+      <b>Passphrase</b> (uma senha curta, ex.: <code>A1B2C3</code>).</li>
+</ol>
+<div class="box atencao"><b>Guarde a senha só para você.</b> Ela é digitada no seu computador, no momento da instalação.
+Não mande para ninguém e não cole em chat.</div>
+
+<h2><span class="passo">2</span>Baixar o projeto</h2>
+<ol>
+  <li>Abra o link do repositório que você recebeu no direct.</li>
+  <li>Clique no botão verde <b>Code</b> → <b>Download ZIP</b>.</li>
+  <li>Extraia o ZIP numa pasta fácil, por exemplo <code>Documentos\tela-tv</code>.</li>
+</ol>
+<div class="box dica">Quem já usa git pode clonar: <code>git clone</code> + o endereço do repositório.</div>
+
+<h2><span class="passo">3</span>Instalar: jeito fácil, com o Claude Code</h2>
+<ol>
+  <li>Abra o <b>Claude Code</b> e escolha a pasta que você extraiu.</li>
+  <li>Cole este pedido, trocando pelos seus dados:</li>
+</ol>
+<div class="box claude">
+“Instale esta tela inicial na minha TV LG. O IP da TV é <b>192.168.1.50</b>. Moro em <b>Campinas</b>.
+Coloque na tela estes canais do YouTube: <b>(nome ou link de cada canal)</b> e baixe a foto de cada um.
+Não peça a senha da TV no chat: me diga o comando que eu mesmo rodo.”
+</div>
+<ol start="3">
+  <li>O Claude preenche as configurações, monta o app e te passa o comando de instalação.</li>
+  <li>Rode esse comando no terminal. Quando ele pedir a <b>passphrase</b>, digite a senha que apareceu na TV
+      (as letras não aparecem enquanto você digita, é normal) e aperte Enter.</li>
+  <li>A tela nova abre sozinha na TV. Pronto, vá para o passo 5.</li>
+</ol>
+<div class="box dica">Quer a agenda também? Diga ao Claude: “quero mostrar minha agenda do Google”. Ele explica onde
+copiar o <b>endereço secreto iCal</b> e você mesmo cola no arquivo <code>config.properties</code>.</div>
+
+<h2><span class="passo">4</span>Instalar: jeito manual (sem Claude Code)</h2>
+<p>Abra um terminal <b>dentro da pasta do projeto</b> (no Windows: abra a pasta, clique na barra de endereço, digite
+<code>powershell</code> e aperte Enter).</p>
+<h3>a) Criar o arquivo de configuração</h3>
+<span class="cmd">python webos/build.py</span>
+<p>Isso cria o arquivo <code>config.properties</code>. Abra-o com o Bloco de Notas e preencha:</p>
+<table>
+  <tr><th>Linha</th><th>O que pôr</th></tr>
+  <tr><td><code>latitude=</code> e <code>longitude=</code></td><td>Da sua cidade (no Google: “latitude Campinas”).
+      Use ponto, ex.: <code>-22.9056</code> e <code>-47.0608</code>.</td></tr>
+  <tr><td><code>city=</code></td><td>Nome da cidade, ex.: <code>Campinas</code>.</td></tr>
+  <tr><td><code>language=</code></td><td><code>pt</code></td></tr>
+  <tr><td><code>youtube_channels=</code></td><td>Seus canais, no formato <code>ID|Nome|foto.jpg</code>, separados por vírgula.
+      O ID começa com <code>UC</code> (no YouTube: canal → Sobre → Compartilhar canal → Copiar ID do canal).</td></tr>
+  <tr><td><code>calendar_ics_url=</code></td><td>Opcional: endereço secreto iCal do Google Agenda.</td></tr>
+</table>
+<p>Coloque a foto de cada canal (jpg quadrado) na pasta <code>web\icons\channels</code>, com o mesmo nome que você
+escreveu no arquivo.</p>
+<h3>b) Montar o app</h3>
+<span class="cmd">python webos/build.py</span>
+<p>Tem que terminar com <b>Built FreeMyTV-webos.ipk</b>.</p>
+<h3>c) Instalar na TV (troque pelo IP da sua TV)</h3>
+<span class="cmd">python webos/install.py 192.168.1.50</span>
+<p>Digite a passphrase da TV quando ele pedir. Só a primeira instalação pede; as próximas não.</p>
+<div class="box dica">No Mac, troque <code>python</code> por <code>python3</code>.</div>
+
+<h2 class="quebra"><span class="passo">5</span>Deixar a um botão de distância</h2>
+<p>Com a tela nova aberta na TV, <b>segure uma tecla numérica</b> do controle (por exemplo, o 1) até aparecer a
+confirmação. A partir daí, esse número abre a sua tela de qualquer lugar. Controle sem números: abra pela lista de apps da LG.</p>
+
+<h2>Como usar</h2>
+<table>
+  <tr><th>Botão</th><th>O que faz</th></tr>
+  <tr><td>Setas ← →</td><td>Andam entre os canais e apps.</td></tr>
+  <tr><td>OK</td><td>Abre o canal, app ou vídeo escolhido.</td></tr>
+  <tr><td>Seta para baixo</td><td>Abre a gaveta com o <b>devocional do dia</b> e os <b>vídeos novos</b>.</td></tr>
+  <tr><td>OK no devocional</td><td>Abre o devocional completo. ↑ ↓ rolam o texto, ← → trocam o dia, Voltar fecha.</td></tr>
+  <tr><td>5 minutos parado</td><td>Entra o descanso de tela. Qualquer botão volta.</td></tr>
+</table>
+
+<h2>Manter funcionando</h2>
+<ul>
+  <li><b>O Modo Desenvolvedor da LG vence em cerca de 40 dias.</b> De vez em quando, abra o app Developer Mode na TV e
+      aperte <b>EXTEND</b>. Ou rode no computador (com a TV ligada):
+      <span class="cmd">python webos/renew.py 192.168.1.50</span>
+      Se vencer, a TV remove o app; é só instalar de novo.</li>
+  <li><b>Mudou algo</b> no <code>config.properties</code> (canais, cidade)? Rode o <code>build.py</code> e o
+      <code>install.py</code> de novo.</li>
+</ul>
+
+<h2>Desfazer tudo</h2>
+<span class="cmd">python webos/install.py 192.168.1.50 --uninstall</span>
+<p>A tela original da LG nunca saiu do lugar. Se quiser, desligue o Dev Mode Status no app Developer Mode.</p>
+
+<h2 class="quebra">Problemas comuns</h2>
+<table>
+  <tr><th>O que aparece</th><th>Como resolver</th></tr>
+  <tr><td>“python não é reconhecido”</td><td>Instale o Python de novo marcando <b>Add Python to PATH</b>, feche e abra o
+      terminal. Ou troque <code>python</code> por <code>py</code>.</td></tr>
+  <tr><td>Não encontra a TV / tempo esgotado</td><td>Computador e TV precisam estar na mesma Wi-Fi. Confira o IP no app
+      Developer Mode (ele pode mudar depois de faltar luz).</td></tr>
+  <tr><td>Senha errada</td><td>Confira se o <b>Key Server</b> está ligado e digite a passphrase exatamente como aparece.</td></tr>
+  <tr><td>O relógio da TV está errado</td><td>Na TV: Configurações → Geral → Data e hora, e escolha o fuso do Brasil (GMT-3).</td></tr>
+  <tr><td>A imagem fica num canto da tela</td><td>Use sempre o <code>install.py</code>: ele ajusta sozinho para TVs que não são 4K.</td></tr>
+  <tr><td>Os canais aparecem sem foto</td><td>A foto precisa estar em <code>web\icons\channels</code> com o mesmo nome do arquivo.</td></tr>
+  <tr><td>Não aparecem vídeos novos</td><td>Confira se o ID de cada canal começa com <code>UC</code> e tem 24 caracteres.</td></tr>
+</table>
+
+<h2>Créditos</h2>
+<p>Esta versão em português (canais, vídeos novos, devocional, agenda e novo descanso de tela) foi feita com o Claude Code
+a partir do projeto open source <b>Free My TV</b> (github.com/simbasjungles/free-my-tv), licença MIT. O instalador para
+LG é baseado no FreeMyTvWebOS, de danielthejoker18 (MIT).</p>
+<p>Os versículos seguem a tradução Almeida Revista e Corrigida e os devocionais foram escritos com ajuda de IA: confira
+com a sua Bíblia. Use por sua conta e risco.</p>
+<div class="rodape">Guia passo a passo · tela inicial nova para TV LG</div>
+
+</body>
+</html>

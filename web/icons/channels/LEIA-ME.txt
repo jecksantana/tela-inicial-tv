@@ -1,0 +1,3 @@
+Coloque aqui a foto de cada canal do YouTube (jpg quadrado, 176x176 ou maior),
+com o mesmo nome de arquivo que voce escreveu em youtube_channels no config.properties.
+Dica: no Claude Code, peca "baixe a foto de perfil dos canais do meu config.properties para web/icons/channels".
